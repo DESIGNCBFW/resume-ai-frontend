@@ -57,7 +57,7 @@ function App() {
       formData.append("file", file);
       formData.append("jobDescription", job.text);
       try {
-        const res = await axios.post("http://127.0.0.1:5000/upload", formData);
+        const res = await axios.post(`${process.env.REACT_APP_API_URL}/upload`, formData);
         newResults[job.id] = res.data;
       } catch (err) {
         newResults[job.id] = { error: err.response?.data?.error || "Server error" };
